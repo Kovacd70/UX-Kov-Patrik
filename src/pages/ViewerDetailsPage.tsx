@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import Button from "../components/Button";
 import Card from "../components/Card";
@@ -40,6 +40,7 @@ export default function ViewerDetailsPage() {
     setVerificationStatus,
   } = useReservation();
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+  const formRef = useRef<HTMLFormElement>(null);
 
   const verify = () => {
     const nextErrors: Partial<Record<FieldName, string>> = {};
@@ -56,7 +57,12 @@ export default function ViewerDetailsPage() {
       nextErrors.cardExpiry = "Zadajte platný dátum vo formáte DD. MM. RRRR.";
     }
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length) return;
+    if (Object.keys(nextErrors).length) {
+      // Fokus na prvé chybné pole, aby čítačka obrazovky hneď ohlásila chybu.
+      const firstInvalid = fields.findIndex(({ name }) => nextErrors[name]);
+      formRef.current?.querySelectorAll("input")[firstInvalid]?.focus();
+      return;
+    }
 
     if (!verificationFailedOnce) {
       setVerificationFailedOnce(true);
@@ -71,6 +77,7 @@ export default function ViewerDetailsPage() {
       <PageTitle title="Údaje diváka" />
       <main id="main-content" className="viewer-page" tabIndex={-1}>
         <form
+          ref={formRef}
           className="form-column viewer-form"
           noValidate
           onSubmit={(event) => {
@@ -124,6 +131,9 @@ export default function ViewerDetailsPage() {
               Potvrdiť rezerváciu
             </Button>
           </div>
+          {verificationStatus !== "verified" && (
+            <p className="muted small">Rezerváciu môžete potvrdiť po overení preukazu ŤZP.</p>
+          )}
         </section>
       </main>
     </>
