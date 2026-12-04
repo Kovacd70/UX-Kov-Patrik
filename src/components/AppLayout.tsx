@@ -1,13 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router";
 import Header from "./Header";
 
 export default function AppLayout() {
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const isFirstRender = useRef(true);
 
+  // Po zmene stránky presunieme fokus na hlavný obsah, aby klávesnica a čítačka
+  // obrazovky pokračovali na novej stránke. Pri prvom načítaní fokus nekradneme.
   useEffect(() => {
-    document.getElementById("main-content")?.focus();
-  }, [location.pathname]);
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    document.getElementById("main-content")?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="app">

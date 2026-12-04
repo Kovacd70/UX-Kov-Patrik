@@ -16,17 +16,24 @@ export default function Dialog({
 }) {
   const titleId = useId();
   const dialogRef = useRef<HTMLElement>(null);
+  // onClose býva inline funkcia, ktorá sa pri každom renderi rodiča vytvorí nanovo.
+  // Držíme ju v ref, aby sa efekt (presun fokusu, návrat fokusu) nespúšťal znova
+  // pri každom renderi rodiča a nevracal fokus na pôvodné tlačidlo počas písania.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const dialog = dialogRef.current;
-    const focusable = dialog?.querySelectorAll<HTMLElement>(focusableSelector);
-    (focusable?.[0] ?? dialog)?.focus();
+    const focusable = Array.from(dialog?.querySelectorAll<HTMLElement>(focusableSelector) ?? []);
+    // Fokus ide na prvú akciu v obsahu (napr. prvý termín), nie na tlačidlo ×.
+    const initial = focusable.find((el) => !el.hasAttribute("data-dialog-close")) ?? focusable[0];
+    (initial ?? dialog)?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== "Tab" || !dialog) return;
@@ -53,7 +60,7 @@ export default function Dialog({
       document.removeEventListener("keydown", handleKeyDown);
       opener?.focus();
     };
-  }, [onClose]);
+  }, []);
 
   const closeFromBackdrop = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) onClose();
@@ -72,7 +79,7 @@ export default function Dialog({
         <div className="modal-title">
           <h2 id={titleId}>{title}</h2>
           {showCloseButton && (
-            <button type="button" aria-label="Zavrieť" onClick={onClose}>
+            <button type="button" aria-label="Zavrieť" data-dialog-close onClick={onClose}>
               ×
             </button>
           )}
