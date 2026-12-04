@@ -87,6 +87,7 @@ export default function ViewerDetailsPage() {
               value={viewerDetails[name]}
               placeholder={placeholder}
               autoComplete={autoComplete}
+              required
               error={errors[name]}
               onChange={(value) => {
                 setViewerDetails({ ...viewerDetails, [name]: value });

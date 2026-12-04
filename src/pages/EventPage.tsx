@@ -34,10 +34,11 @@ export default function EventPage() {
               <button
                 type="button"
                 className="select-button"
-                aria-labelledby="date-label"
+                aria-labelledby="date-label date-value"
+                aria-haspopup="dialog"
                 onClick={() => setDialog("date")}
               >
-                {date || "Vyberte termín"}
+                <span id="date-value">{date || "Vyberte termín"}</span>
                 <span aria-hidden="true">⌄</span>
               </button>
             </div>

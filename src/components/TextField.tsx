@@ -8,6 +8,7 @@ type TextFieldProps = {
   name?: string;
   autoComplete?: string;
   error?: string;
+  required?: boolean;
   onChange: (value: string) => void;
 };
 
@@ -19,6 +20,7 @@ export default function TextField({
   name,
   autoComplete,
   error,
+  required,
   onChange,
 }: TextFieldProps) {
   const id = useId();
@@ -34,6 +36,7 @@ export default function TextField({
         placeholder={placeholder}
         autoComplete={autoComplete}
         aria-invalid={Boolean(error)}
+        aria-required={required || undefined}
         aria-describedby={error ? errorId : undefined}
         onChange={(event) => onChange(event.target.value)}
       />

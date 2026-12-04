@@ -24,6 +24,15 @@ export default function AuthForm({
     Heslo: "Zadajte heslo",
     "Potvrdenie hesla": "Zadajte heslo",
   };
+  const autoCompletes: Record<string, string> = {
+    Meno: "given-name",
+    Priezvisko: "family-name",
+    "E-mail": "email",
+    "E-mail alebo meno": "username",
+    "Preukaz ŤZP": "off",
+    Heslo: register ? "new-password" : "current-password",
+    "Potvrdenie hesla": "new-password",
+  };
   const [values, setValues] = useState<Record<string, string>>({});
 
   return (
@@ -42,6 +51,7 @@ export default function AuthForm({
           type={name.toLowerCase().includes("hesl") ? "password" : "text"}
           value={values[name] ?? ""}
           placeholder={placeholders[name] ?? name}
+          autoComplete={autoCompletes[name]}
           onChange={(value) => setValues((current) => ({ ...current, [name]: value }))}
         />
       ))}
