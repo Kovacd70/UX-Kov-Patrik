@@ -19,3 +19,6 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Pri npm install vznikne lokálny package-lock.json; projekt používa pnpm-lock.yaml (z Figma Make).
+package-lock.json
