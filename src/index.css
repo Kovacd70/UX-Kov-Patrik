@@ -396,7 +396,7 @@
 .seat-scroll {
   width: 100%;
   max-width: 100%;
-  overflow: hidden;
+  overflow-x: auto;
   padding: 3px;
 }
 
@@ -747,17 +747,34 @@
     font-size: 36px;
   }
 
+  /* Na úzkom displeji sa sedadlá nezmenšujú pod 40 × 48 px (WCAG 2.5.8 žiada aspoň 24 px)
+     a bezbariérové sú len o 20 % širšie, aby sa rad zmestil; ak sa nezmestí,
+     plán sa posúva vodorovne vo vlastnom rámčeku. Označenie radu je v toku, nie
+     nad sedadlami. */
   .seat-grid {
-    --seat-width: clamp(34px, 10vw, 48px);
+    --seat-width: 40px;
+    min-width: 300px;
+  }
+
+  .seat--accessible {
+    flex-basis: calc(var(--seat-width) * 1.2);
+    width: calc(var(--seat-width) * 1.2);
   }
 
   .seat-row {
     gap: 5px;
   }
 
+  .row-label {
+    position: static;
+    flex: 0 0 24px;
+    width: 24px;
+  }
+
   .seat {
     height: 48px;
-    font-size: 10px;
+    padding: 2px;
+    font-size: 11px;
   }
 
   .seat-help {
