@@ -133,11 +133,15 @@
   align-items: center;
 }
 
-.site-header nav .nav-active {
-  background: #2c2c2c;
-  color: #fff;
-  font-family: "Inter:Semi Bold", Inter, sans-serif;
+.site-header nav a:hover {
+  background: #f2f2f2;
+}
+
+.site-header nav a[aria-current="page"] {
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .header-actions,
