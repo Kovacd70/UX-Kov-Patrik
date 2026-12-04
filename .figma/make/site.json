@@ -1,0 +1,12 @@
+{
+  "title": "Kultúra",
+  "language": "sk",
+  "description": "Reserve seats for cultural events, filter accessible and companion seating, and manage booking details with clear confirmation and sold-out alerts.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
