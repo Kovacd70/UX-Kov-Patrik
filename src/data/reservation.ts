@@ -21,23 +21,20 @@ const seatLayout: Omit<SeatData, "occupied">[] = Array.from({ length: 24 }, (_, 
 
 export const eventDates = [
   { value: "12. 11. 2026, 19:00", status: "Voľné miesta" },
-  { value: "13. 11. 2026, 19:00", status: "Vypredané" },
-  { value: "14. 11. 2026, 19:00", status: "Voľné miesta" },
-  { value: "15. 11. 2026, 19:00", status: "Voľné miesta" },
-  { value: "16. 12. 2026, 19:00", status: "Voľné miesta" },
+  { value: "14. 11. 2026, 19:00", status: "Vypredané" },
 ] as const;
 
 export const soldOutDate = eventDates[1].value;
 
+// Obsadenosť sály závisí od termínu (prototyp ju simuluje pevnými údajmi).
+// 26. 11. ukazuje pravidlo sprievodu: voľné je len R1 M2 a susedné miesto pre
+// sprievod R1 M3 je už obsadené, takže sprievod sa vyberá na inom mieste.
 const occupiedByDate: Record<string, readonly string[]> = {
   "12. 11. 2026, 19:00": ["R1 M1", "R1 M4", "R1 M5", "R2 M3", "R4 M4"],
-  "13. 11. 2026, 19:00": ["R1 M1", "R1 M2", "R1 M3", "R1 M4", "R1 M5"],
-  "14. 11. 2026, 19:00": ["R1 M1", "R1 M5", "R2 M3", "R3 M2"],
-  "15. 11. 2026, 19:00": ["R1 M1", "R1 M3", "R1 M4", "R1 M5", "R2 M3", "R2 M4", "R4 M4"],
-  "16. 12. 2026, 19:00": ["R1 M2", "R1 M3", "R2 M1", "R4 M4"],
-  "19. 11. 2026, 19:00": ["R1 M1", "R1 M5"],
-  "26. 11. 2026, 19:00": ["R1 M1", "R1 M2", "R1 M5"],
-  "03. 12. 2026, 17:00": ["R1 M1"],
+  "14. 11. 2026, 19:00": ["R1 M1", "R1 M2", "R1 M3", "R1 M4", "R1 M5", "R2 M3", "R4 M4"],
+  "19. 11. 2026, 19:00": ["R1 M1", "R1 M5", "R2 M3", "R3 M2"],
+  "26. 11. 2026, 19:00": ["R1 M1", "R1 M3", "R1 M4", "R1 M5", "R2 M3", "R2 M4", "R4 M4"],
+  "03. 12. 2026, 17:00": ["R1 M2", "R1 M3", "R2 M1", "R4 M4"],
 };
 
 export function getSeatsForDate(date: string): SeatData[] {
