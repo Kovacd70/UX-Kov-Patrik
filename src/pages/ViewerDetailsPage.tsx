@@ -8,6 +8,15 @@ import ReservationTimer from "../components/ReservationTimer";
 import TextField from "../components/TextField";
 import { useReservation } from "../context/ReservationContext";
 
+// Prijme dátum s medzerami aj bez nich (1.1.2030, 01. 01. 2030) a skontroluje, že deň existuje.
+function isValidDate(value: string): boolean {
+  const match = /^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/.exec(value.trim());
+  if (!match) return false;
+  const [day, month, year] = match.slice(1).map(Number);
+  const date = new Date(year, month - 1, day);
+  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+}
+
 type FieldName = "fullName" | "email" | "cardNumber" | "cardExpiry";
 
 const fields: {
@@ -50,11 +59,8 @@ export default function ViewerDetailsPage() {
     if (viewerDetails.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(viewerDetails.email)) {
       nextErrors.email = "Zadajte platný e-mail.";
     }
-    if (
-      viewerDetails.cardExpiry &&
-      !/^(0[1-9]|[12]\d|3[01])\.\s(0[1-9]|1[0-2])\.\s\d{4}$/.test(viewerDetails.cardExpiry)
-    ) {
-      nextErrors.cardExpiry = "Zadajte platný dátum vo formáte DD. MM. RRRR.";
+    if (viewerDetails.cardExpiry && !isValidDate(viewerDetails.cardExpiry)) {
+      nextErrors.cardExpiry = "Zadajte platný dátum, napríklad 31. 12. 2030.";
     }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
