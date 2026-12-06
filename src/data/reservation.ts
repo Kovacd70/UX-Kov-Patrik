@@ -22,6 +22,9 @@ const seatLayout: Omit<SeatData, "occupied">[] = Array.from({ length: 24 }, (_, 
 export const eventDates = [
   { value: "12. 11. 2026, 19:00", status: "Voľné miesta" },
   { value: "14. 11. 2026, 19:00", status: "Vypredané" },
+  { value: "19. 11. 2026, 19:00", status: "Voľné miesta" },
+  { value: "26. 11. 2026, 19:00", status: "Posledné voľné miesta" },
+  { value: "03. 12. 2026, 17:00", status: "Voľné miesta" },
 ] as const;
 
 export const soldOutDate = eventDates[1].value;
