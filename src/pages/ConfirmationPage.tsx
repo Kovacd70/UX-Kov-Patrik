@@ -37,7 +37,6 @@ export default function ConfirmationPage() {
       {downloaded && (
         <Dialog
           title="Potvrdenie stiahnuté"
-          showCloseButton={false}
           onClose={() => setDownloaded(false)}
         >
           <Notice>Potvrdenie rezervácie bolo stiahnuté.</Notice>

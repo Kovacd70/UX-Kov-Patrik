@@ -7,12 +7,10 @@ export default function Dialog({
   title,
   children,
   onClose,
-  showCloseButton = true,
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
-  showCloseButton?: boolean;
 }) {
   const titleId = useId();
   const dialogRef = useRef<HTMLElement>(null);
@@ -26,9 +24,8 @@ export default function Dialog({
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const dialog = dialogRef.current;
     const focusable = Array.from(dialog?.querySelectorAll<HTMLElement>(focusableSelector) ?? []);
-    // Fokus ide na prvú akciu v obsahu (napr. prvý termín), nie na tlačidlo ×.
-    const initial = focusable.find((el) => !el.hasAttribute("data-dialog-close")) ?? focusable[0];
-    (initial ?? dialog)?.focus();
+    // Fokus ide na prvú akciu v obsahu (napr. prvý termín).
+    (focusable[0] ?? dialog)?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -62,6 +59,7 @@ export default function Dialog({
     };
   }, []);
 
+  // Dialóg sa zatvára klávesom Esc, klikom na pozadie alebo vlastným tlačidlom v obsahu.
   const closeFromBackdrop = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) onClose();
   };
@@ -78,11 +76,6 @@ export default function Dialog({
       >
         <div className="modal-title">
           <h2 id={titleId}>{title}</h2>
-          {showCloseButton && (
-            <button type="button" aria-label="Zavrieť" data-dialog-close onClick={onClose}>
-              ×
-            </button>
-          )}
         </div>
         {children}
       </section>

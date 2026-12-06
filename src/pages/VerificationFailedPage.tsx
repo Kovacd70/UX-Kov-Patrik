@@ -42,7 +42,6 @@ export default function VerificationFailedPage() {
       {contactOpen && (
         <Dialog
           title="Kontakt na pokladňu"
-          showCloseButton={false}
           onClose={() => setContactOpen(false)}
         >
           <p>Zástupný text s kontaktnými údajmi pokladne a otváracími hodinami.</p>

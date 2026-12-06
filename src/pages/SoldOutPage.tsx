@@ -55,7 +55,6 @@ export default function SoldOutPage() {
       {alertSet && (
         <Dialog
           title="Upozornenie nastavené"
-          showCloseButton={false}
           onClose={() => setAlertSet(false)}
         >
           <Notice>Upozorníme vás, keď sa bezbariérové miesto uvoľní.</Notice>
