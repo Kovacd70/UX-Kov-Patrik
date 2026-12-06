@@ -34,7 +34,7 @@ Projekt vznikol vo Figma Make a používa `pnpm-lock.yaml`; `npm install` ho ign
 
 Formuláre nemajú backend: píše sa do nich normálne, používaj vymyslené údaje. Na stránke Údaje diváka sa kontroluje, či sú polia vyplnené a či majú e-mail a platnosť preukazu správny tvar (dátum stačí napísať aj ako `1. 1. 2030`; chyby sa ohlásia čítačke a fokus sa presunie na prvé chybné pole). Overenie preukazu ŤZP **zámerne zlyhá pri prvom pokuse** (simulácia problémového scenára) a pri druhom prejde; stav sa vynuluje obnovením stránky.
 
-Obsadenosť sály závisí od termínu (`src/data/reservation.ts`). Bezbariérové sú R1 M1, M2, M4, M5 (širšie tlačidlá), R1 M3 je miesto pre sprievod (susedí s R1 M2 a R1 M4). Voľné bezbariérové miesta: 12. 11. R1 M2; 19. 11. R1 M2, M4; 26. 11. R1 M2 (R1 M3 obsadené); 03. 12. R1 M1, M4, M5 (R1 M3 obsadené); 14. 11. žiadne. Zmena termínu zruší vybrané miesta.
+Výber termínu ponúka päť termínov (rámy vo Figme majú dva; ďalšie tri som pridal, aby výber nepôsobil prázdno). Obsadenosť sály závisí od termínu (`src/data/reservation.ts`). Bezbariérové sú R1 M1, M2, M4, M5 (širšie tlačidlá), R1 M3 je miesto pre sprievod (susedí s R1 M2 a R1 M4). Voľné bezbariérové miesta: 12. 11. R1 M2; 19. 11. R1 M2, M4; 26. 11. R1 M2 (R1 M3 obsadené); 03. 12. R1 M1, M4, M5 (R1 M3 obsadené); 14. 11. žiadne. Zmena termínu zruší vybrané miesta.
 
 ## Dizajnový jazyk
 
@@ -72,7 +72,7 @@ Ako to funguje:
 - Sémantické prvky (`header`, `nav`, `main`, nadpisy), `lang="sk"`, odkaz „Preskočiť na obsah“, jedinečný titulok stránky pri každej trase, po zmene stránky sa fokus presunie na hlavný obsah.
 - Každé pole má viditeľný `label` a `autocomplete`, povinné polia `aria-required`; chyby polí sú viazané cez `aria-describedby` a `aria-invalid`; oznamy majú `role="status"` / `role="alert"`.
 - Sedadlo je `button` s popisom (napr. „Rad 1, miesto 2, bezbariérové, voľné“), vybraté má `aria-pressed`; obsadené sú neaktívne a preškrtnuté (nie len farbou); riadok „Vybrané:“ je `aria-live`.
-- Dialógy majú `role="dialog"`, uväznený fokus, zatvorenie klávesom Esc a návrat fokusu na pôvodné tlačidlo.
+- Dialógy majú `role="dialog"`, uväznený fokus a návrat fokusu na pôvodné tlačidlo. Zatvárajú sa klávesom Esc, klikom na pozadie alebo vlastným tlačidlom v obsahu, preto nemajú ďalšie tlačidlo ×.
 - Celý hlavný aj problémový scenár sa dá prejsť len klávesnicou; fokus má viditeľný obrys.
 - Test: `tests/e2e.cjs` prejde všetky scenáre, kontroluje texty, pravidlo sprievodu, klávesnicu, vodorovný posun na 360 / 768 / 1440 px a chyby konzoly (96 kontrol). Playwright nie je závislosť projektu. Spustenie: `npm run build && npm run preview -- --port 4173 --host 127.0.0.1`, v druhom termináli `npm i --no-save playwright && npx playwright install chromium && node tests/e2e.cjs`.
 
@@ -124,6 +124,8 @@ Zmeny po exporte sú v Gite po jednej na commit; každý commit spomína, čo a 
 | Sprievod sa nedal po pridaní zrušiť a skontrolovať | Potvrdenie a zrušenie na jednej obrazovke; pravidlo sprievodu | Rám vo Figme, vlastný návrh z testovania (sprievod bol vždy voľný) | E2E test C, D, E; neoverené s používateľmi |
 | Po chybe vo formulári fokus nezmenil miesto; potvrdenie neaktívne bez vysvetlenia | Fokus na prvé chybné pole, text pod tlačidlom | WCAG 2.2 (3.3.1) | E2E test A |
 | Dátum `1. 1. 2030` bol odmietnutý | Voľnejší formát, kontrola skutočného dňa | Vlastné testovanie | E2E test A, B |
+| Dialóg Výber termínu mal tlačidlo ×, hoci sa zatvára aj klikom na pozadie a Esc; v ponuke boli len dva termíny | × odstránené zo všetkých dialógov, päť termínov | Pripomienka pri prehliadke prototypu | E2E test J |
+| Tlačidlá v dolnej lište Údajov diváka sa po overení preukazu posunuli, lebo zmizol text vedľa nich | Text je v ľavej časti lišty stále prítomný a mení sa, tlačidlá majú pevné miesto a nelámu sa | Pripomienka pri prehliadke prototypu | E2E test J (poloha tlačidiel pred a po overení) |
 | Malé sedadlá a prekryv označenia radu na 360 px | 40 × 48 px, označenie radu v toku, vnútorný posun | Vlastná kontrola screenshotov | E2E test I, screenshoty 360 / 1440 px |
 | Chýbal automatický test celého prototypu | `tests/e2e.cjs` (Playwright, 96 kontrol) | Požiadavka na otestovanie všetkých scenárov | Spustený pred odovzdaním |
 

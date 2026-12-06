@@ -266,6 +266,34 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ✗ FAIL:", 
     ok(p.errs.length === 0, `I ${width}: žiadne chyby: ` + p.errs.join("|"));
   }
 
+  console.log("J) Dialóg termínu bez ×, viac termínov, stabilná dolná lišta");
+  p = await mk(1280, 900);
+  await p.goto(BASE + "/");
+  await p.getByRole("button", { name: /Termín/ }).click();
+  const dlg = p.getByRole("dialog");
+  ok((await dlg.getByRole("button").count()) === 5, "výber termínu ponúka 5 termínov a žiadne tlačidlo ×");
+  ok((await dlg.getByRole("button", { name: "Zavrieť" }).count()) === 0, "dialóg nemá tlačidlo Zavrieť/×");
+  await p.mouse.click(5, 5);
+  ok((await p.getByRole("dialog").count()) === 0, "klik na pozadie zatvorí dialóg");
+  await p.getByRole("button", { name: /Termín/ }).click();
+  await p.keyboard.press("Escape");
+  ok((await p.getByRole("dialog").count()) === 0, "Esc zatvorí dialóg");
+  await startReservation(p, /19\. 11\. 2026/);
+  await guest(p); await at(p, "/plan-salu");
+  await seat(p, 2, 2).click(); await p.getByRole("button", { name: "Pokračovať" }).click(); await at(p, "/udaje-divaka");
+  const pos = async () => p.evaluate(() => [...document.querySelectorAll(".reservation-panel .button")].map((el) => Math.round(el.getBoundingClientRect().left) + "," + Math.round(el.getBoundingClientRect().top)).join(" "));
+  const before = await pos();
+  await p.getByLabel("Meno a priezvisko").fill("A B"); await p.getByLabel("E-mail").fill("a@b.sk");
+  await p.getByLabel("Preukaz ŤZP – číslo").fill("1"); await p.getByLabel("Platnosť preukazu").fill("1. 1. 2030");
+  await p.getByRole("button", { name: "Overiť preukaz" }).click(); await at(p, "/overenie-zlyhalo");
+  await p.getByRole("button", { name: "Skúsiť znova" }).click(); await at(p, "/udaje-divaka");
+  await p.getByRole("button", { name: "Overiť preukaz" }).click();
+  await p.getByRole("button", { name: "Potvrdiť rezerváciu" }).waitFor();
+  await p.waitForFunction(() => !document.querySelector(".reservation-panel .button:disabled"));
+  const after = await pos();
+  const x = (v) => v.split(" ").map((t) => t.split(",")[0]).join(" ");
+  ok(x(before) === x(after), `tlačidlá v dolnej lište sa po overení nepohnú vodorovne (${before} → ${after})`);
+
   console.log(`\nVýsledok: ${pass} OK, ${fail} FAIL`);
   await b.close();
   process.exit(fail ? 1 : 0);
