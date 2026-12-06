@@ -78,8 +78,6 @@ Ako to funguje:
 
 ## Reflexia
 
-> Návrh vychádza z výsledkov testovania z odovzdávky 2 a z kontroly exportu.
-
 **Ktoré pôvodné rozhodnutie bolo chybné.** V prototype som bezbariérové miesta odlišoval hlavne šírkou tlačidla. Dvaja testeri to nepostrehli (TEST 3: „nevie rozpoznať, ktoré miesto je pre bezbariérových ľudí“, TEST 4: „nebolo jasne viditeľné, ktoré miesta sú bezbariérové a ktoré nie“). Rozdiel bol pre nich príliš jemný, preto je v kóde šírka 1,4 : 1 a filter ich navyše zvýrazňuje hrubším okrajom a tučným písmom. Druhé chybné rozhodnutie: pôvodne chýbala cesta späť pri overení preukazu (TEST 3); je tam „Upraviť výber“ aj „Skúsiť znova“. Tretie: sprievod bol vždy voľný hneď vedľa bezbariérového miesta, čo je v reálnej sále nerealistické; nové pravidlo dovolí vybrať sprievod inde len vtedy, keď je susedné miesto obsadené.
 
 **Čo zostáva nevyriešené.** Overenie ŤZP, časovač podržania miest a „Moje rezervácie“ / „Pomoc“ sú len simulácie alebo zástupné odkazy. Dostupnosť bola overená prechodom klávesnicou a automatizovaným testom v prehliadači, nie čítačkou obrazovky  ani so skutočnými používateľmi s postihnutím. Pravidlo sprievodu (iné miesto len pri obsadenom susednom) je môj návrh a v testovaní s používateľmi sa neoverilo; obsadenosť podľa termínu je pevne zadaná v kóde. Odlíšenie bezbariérových miest stále stojí na šírke, okraji a texte; nie je to otestované s ľuďmi, pre ktorých je to dôležité.
@@ -99,7 +97,7 @@ Ako to funguje:
 - Claude: kontrola exportu z Make, opravy uvedené nižšie, spúšťanie scenárov v prehliadači (1440 px, 360 px, klávesnica), `tests/e2e.cjs`, úvodný návrh tohto README.
 
 **Kritické posúdenie (AI výstupy, ktoré som zmenil alebo odmietol):**
-1. **Claude + Figma Make: zoznam termínov v prompte 5.** napísal som prompt s riadkami začínajúcimi dátumom („12. 11.: obsadené …“). Make ich zobrazil ako číslovaný zoznam a vymyslel si päť termínov (13. 11., 15. 11., 16. 12.) a 14. 11. už nebol vypredaný. Výstup som odmietol a vrátil dva termíny z prototypu vo Figme (14. 11. vypredané) s obsadenosťou podľa návrhu (`src/data/reservation.ts`).
+1. **Claude + Figma Make: zoznam termínov v prompte 5.** Claude napísal promt čo všetko by mala Figma make spravit aby sa všetko dalo správne do reactu lebo bolo príliš vela obrazovie na to aby so Figma make spravilo celé naraz, další prompt s riadkami začínajúcimi dátumom („12. 11.: obsadené …“). Make ich zobrazil ako číslovaný zoznam a vymyslel si päť termínov (13. 11., 15. 11., 16. 12.) a 14. 11. už nebol vypredaný. Výstup som odmietol a vrátil dva termíny z prototypu vo Figme (14. 11. vypredané) s obsadenosťou podľa návrhu (`src/data/reservation.ts`).
 2. **Figma Make: hlavička.** Aktívna sekcia Podujatia vyzerala ako primárne tlačidlo (rovnako ako Registrácia) a Prihlásiť sa / Registrácia zostali po prihlásení aktívne. Aktuálna sekcia je teraz len podčiarknutá s `aria-current="page"`, obe tlačidlá sú po prihlásení `disabled`.
 3. **Figma Make: ponuka sprievodu.** Po „Áno, pridať“ export okamžite odišiel na ďalší krok, takže sa sprievod nedal skontrolovať ani zrušiť. Prepísané tak, že sprievod sa potvrdí a zruší na tej istej obrazovke, a pravidlo „iné miesto len pri obsadenom susednom“ som doplnil sám.
 4. **Figma Make: dialóg.** Efekt závisel od `onClose`, preto sa pri každom renderi rodiča znova spúšťal a fokus skákal; úvodný fokus bol na ×. Opravené cez `ref` a fokus na prvú akciu; fokus na hlavný obsah po zmene stránky už neruší prvé načítanie.
