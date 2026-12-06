@@ -5,7 +5,7 @@ Téma 31: **Výber sedadla a asistencie pri kultúrnom podujatí**.
 
 Prototyp simuluje rezerváciu miesta na predstavenie: výber termínu, prihlásenie / registráciu / pokračovanie ako hosť, plán sály s filtrom (bezbariérové miesta, miesto pre sprievod, štandardné miesta), ponuku sprievodu, údaje diváka s overením preukazu ŤZP, zhrnutie a potvrdenie. Všetky dáta sú simulované lokálne, nič sa neukladá ani neodosiela.
 
-**Video (YouTube, neverejné, do 3 min):** https://youtu.be/DOPLNIŤ
+**Video (YouTube, neverejné, do 3 min):** https://youtu.be/72h7H5UwYls
 
 ## Spustenie
 
