@@ -126,7 +126,12 @@
 .header-actions,
 .two-actions {
   display: flex;
+  flex: none;
   gap: 16px;
+}
+
+.two-actions .button {
+  white-space: nowrap;
 }
 
 .button {
@@ -529,6 +534,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+}
+
+.reservation-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .soldout-page {

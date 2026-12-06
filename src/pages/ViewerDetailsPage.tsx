@@ -124,22 +124,27 @@ export default function ViewerDetailsPage() {
           <strong>Cena spolu: 00,00 €</strong>
         </Card>
         <section className="reservation-panel" aria-label="Dokončenie rezervácie">
-          <ReservationTimer summary />
+          <div className="reservation-info">
+            <ReservationTimer summary />
+            <p id="confirm-hint" className="muted small">
+              {verificationStatus === "verified"
+                ? "Preukaz ŤZP je overený, rezerváciu môžete potvrdiť."
+                : "Rezerváciu môžete potvrdiť po overení preukazu ŤZP."}
+            </p>
+          </div>
           <div className="two-actions">
             <Button tone="secondary" type="button" onClick={() => navigate("/plan-salu")}>
               Upraviť výber
             </Button>
             <Button
               type="button"
+              aria-describedby="confirm-hint"
               disabled={verificationStatus !== "verified"}
               onClick={() => navigate("/potvrdenie")}
             >
               Potvrdiť rezerváciu
             </Button>
           </div>
-          {verificationStatus !== "verified" && (
-            <p className="muted small">Rezerváciu môžete potvrdiť po overení preukazu ŤZP.</p>
-          )}
         </section>
       </main>
     </>
