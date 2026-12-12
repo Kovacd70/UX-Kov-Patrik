@@ -74,7 +74,7 @@ Ako to funguje:
 - Sedadlo je `button` s popisom (napr. „Rad 1, miesto 2, bezbariérové, voľné“), vybraté má `aria-pressed`; obsadené sú neaktívne a preškrtnuté (nie len farbou); riadok „Vybrané:“ je `aria-live`.
 - Dialógy majú `role="dialog"`, uväznený fokus a návrat fokusu na pôvodné tlačidlo. Zatvárajú sa klávesom Esc, klikom na pozadie alebo vlastným tlačidlom v obsahu, preto nemajú ďalšie tlačidlo ×.
 - Celý hlavný aj problémový scenár sa dá prejsť len klávesnicou; fokus má viditeľný obrys.
-- Test: `tests/e2e.cjs` prejde všetky scenáre, kontroluje texty, pravidlo sprievodu, klávesnicu, vodorovný posun na 360 / 768 / 1440 px a chyby konzoly (96 kontrol). Playwright nie je závislosť projektu. Spustenie: `npm run build && npm run preview -- --port 4173 --host 127.0.0.1`, v druhom termináli `npm i --no-save playwright && npx playwright install chromium && node tests/e2e.cjs`.
+- Test: `tests/e2e.cjs` prejde všetky scenáre, kontroluje texty, pravidlo sprievodu, klávesnicu, vodorovný posun na 360 / 768 / 1440 px a chyby konzoly (101 kontrol). Playwright nie je závislosť projektu. Spustenie: `npm run build && npm run preview -- --port 4173 --host 127.0.0.1`, v druhom termináli `npm i --no-save playwright && npx playwright install chromium && node tests/e2e.cjs`.
 
 ## Reflexia
 
@@ -97,7 +97,7 @@ Ako to funguje:
 - Claude: kontrola exportu z Make, opravy uvedené nižšie, spúšťanie scenárov v prehliadači (1440 px, 360 px, klávesnica), `tests/e2e.cjs`, úvodný návrh tohto README.
 
 **Kritické posúdenie (AI výstupy, ktoré som zmenil alebo odmietol):**
-1. **Claude + Figma Make: zoznam termínov v prompte 5.** Claude napísal promt čo všetko by mala Figma make spravit aby sa všetko dalo správne do reactu lebo bolo príliš vela obrazovie na to aby so Figma make spravilo celé naraz, další prompt s riadkami začínajúcimi dátumom („12. 11.: obsadené …“). Make ich zobrazil ako číslovaný zoznam a vymyslel si päť termínov (13. 11., 15. 11., 16. 12.) a 14. 11. už nebol vypredaný. Výstup som odmietol a vrátil dva termíny z prototypu vo Figme (14. 11. vypredané) s obsadenosťou podľa návrhu (`src/data/reservation.ts`).
+1. **Claude + Figma Make: zoznam termínov v prompte 5.** Claude napísal prompty pre Figma Make a rozdelil ich na viac častí, lebo obrazoviek bolo príliš veľa na jedno zadanie. Prompt 5 mal riadky začínajúce dátumom („12. 11.: obsadené …“). Make ich zobrazil ako číslovaný zoznam a vymyslel si päť termínov (13. 11., 15. 11., 16. 12.), pričom 14. 11. už nebol vypredaný. Výstup som odmietol a vrátil dva termíny z prototypu vo Figme (14. 11. vypredané) s obsadenosťou podľa návrhu (`src/data/reservation.ts`).
 2. **Figma Make: hlavička.** Aktívna sekcia Podujatia vyzerala ako primárne tlačidlo (rovnako ako Registrácia) a Prihlásiť sa / Registrácia zostali po prihlásení aktívne. Aktuálna sekcia je teraz len podčiarknutá s `aria-current="page"`, obe tlačidlá sú po prihlásení `disabled`.
 3. **Figma Make: ponuka sprievodu.** Po „Áno, pridať“ export okamžite odišiel na ďalší krok, takže sa sprievod nedal skontrolovať ani zrušiť. Prepísané tak, že sprievod sa potvrdí a zruší na tej istej obrazovke, a pravidlo „iné miesto len pri obsadenom susednom“ som doplnil sám.
 4. **Figma Make: dialóg.** Efekt závisel od `onClose`, preto sa pri každom renderi rodiča znova spúšťal a fokus skákal; úvodný fokus bol na ×. Opravené cez `ref` a fokus na prvú akciu; fokus na hlavný obsah po zmene stránky už neruší prvé načítanie.
@@ -125,7 +125,7 @@ Zmeny po exporte sú v Gite po jednej na commit; každý commit spomína, čo a 
 | Dialóg Výber termínu mal tlačidlo ×, hoci sa zatvára aj klikom na pozadie a Esc; v ponuke boli len dva termíny | × odstránené zo všetkých dialógov, päť termínov | Pripomienka pri prehliadke prototypu | E2E test J |
 | Tlačidlá v dolnej lište Údajov diváka sa po overení preukazu posunuli, lebo zmizol text vedľa nich | Text je v ľavej časti lišty stále prítomný a mení sa, tlačidlá majú pevné miesto a nelámu sa | Pripomienka pri prehliadke prototypu | E2E test J (poloha tlačidiel pred a po overení) |
 | Malé sedadlá a prekryv označenia radu na 360 px | 40 × 48 px, označenie radu v toku, vnútorný posun | Vlastná kontrola screenshotov | E2E test I, screenshoty 360 / 1440 px |
-| Chýbal automatický test celého prototypu | `tests/e2e.cjs` (Playwright, 96 kontrol) | Požiadavka na otestovanie všetkých scenárov | Spustený pred odovzdaním |
+| Chýbal automatický test celého prototypu | `tests/e2e.cjs` (Playwright, 101 kontrol) | Požiadavka na otestovanie všetkých scenárov | Spustený pred odovzdaním |
 
 **Podklady z návrhu:**
 - Figma Design (prototyp v1.1): https://www.figma.com/design/vGgZWBmAAWao1cRWxidm4U/UX-Kov%C3%A1%C4%8D-Patrik---Prototyp?node-id=14-2
